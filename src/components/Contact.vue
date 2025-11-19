@@ -70,7 +70,7 @@
     } 
 
 
-    const SITE_KEY = '6LdKxREsAAAAAN9kOL9rfeGVpTX2ojx7mnlHF5_5'
+    const SITE_KEY = '6LcXCBIsAAAAAFeiiQpdNSO-sz30aXzYKHGNdk53'
 
     const recaptchaContainer = ref(null);
     const recaptchaWidgetId = ref(null);
