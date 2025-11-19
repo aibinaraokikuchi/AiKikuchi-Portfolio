@@ -162,7 +162,7 @@
 					</svg>
 
 					<div class="mt-4 d-grid gap-2 d-md-flex justify-content-md-end" id="base2">
-						<button type="button" class="btn btn-secondary" data-bs-toggle="modal" data-bs-target="#modalDiv":disabled="isLoading">
+						<button type="submit" class="btn btn-secondary" :disabled="isLoading">
 							{{isLoading ? "Sending..." : "Submit"}}
 						</button>
 					</div>
