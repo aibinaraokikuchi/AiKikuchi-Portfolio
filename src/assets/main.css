@@ -1,0 +1,154 @@
+body {
+  overflow-x: hidden;
+}
+
+@media (max-width: 992px) {
+
+  .mobile-menu .navbar-nav {
+    
+    align-items: center;         /* center horizontally */
+    text-align: center;
+    padding: 1rem 0;             /* just some spacing */
+  }
+
+  .mobile-menu .nav-link {
+    font-size: 1.2rem;
+    font-weight: 700;
+  }
+}
+
+.navbar {
+  background-color: #5ab9b2;
+  font-weight: 800;
+}
+
+.landing-section {
+  background-color: #cfeeee; /* light teal background */
+  padding-top: 4.5rem;
+  padding-bottom: 4rem;
+}
+
+.landing-photo {
+  width: 260px;
+  height: 260px;
+  border-radius: 50%;
+  object-fit: cover;
+}
+
+.landing-name {
+  font-size: 2.8rem;
+  font-weight: 800;
+  color: #2c6f72;
+  margin-bottom: 0.25rem;
+}
+
+.landing-title {
+  font-size: 1.6rem;
+  font-weight: 600;
+  color: #2c6f72;
+  margin-bottom: 1.5rem;
+}
+
+.landing-text {
+  max-width: 620px;
+  margin: 0 auto 0.75rem;
+  font-size: 0.98rem;
+  line-height: 1.7;
+  color: #2c6f72;
+}
+
+@media (min-width: 768px) {
+  .landing-text {
+    margin-left: 0; /* align with left text on desktop */
+  }
+}
+
+@media (min-width: 992px) {
+  .landing-section {
+    padding-top: 5.5rem;
+    padding-bottom: 5rem;
+  }
+}
+
+/* #landing {
+background-color: #cae6e4;
+}
+
+#landing img {
+  width: 300px;
+  height: 300px;
+
+}
+
+#landing h1 {
+  font-family: "Montserrat";
+  font-weight: 800;
+  font-size: 40px;
+  color: #467f7b;
+}
+
+#landing h2 {
+  font-family: "Montserrat";
+  font-weight: 600;
+  font-size: 25px;
+  color: #467f7b;
+}
+
+#landing p {
+  font-family: "Montserrat";
+  font-size: 15px;
+  color: #467f7b;
+} */
+
+#base1 {
+  padding: 12px 32px;
+  border-radius: 500px;
+  background: #4f6a66;
+  font-family: Montserrat;
+  font-weight: 600;
+  font-size: 15px;
+  text-align: center;
+  color: #e0ede7;
+}
+
+#base2 {
+  font-family: Montserrat;
+  font-weight: 600;
+  font-size: 15px;
+  color: #467f7b;
+}
+
+
+#projects {
+  background-color: #c4a775;
+
+}
+
+#tools h1 {
+  font-family: "Montserrat";
+  font-weight: 800;
+  font-size: 40px;
+  color: #467f7b;
+}
+
+#tools h2 {
+  font-family: "Montserrat";
+  font-weight: 600;
+  font-size: 25px;
+  color: #467f7b;
+}
+
+#contact {
+  background-color: #c4a775;
+}
+
+div h1 {
+  font-family: "Montserrat";
+  font-weight: 800;
+  font-size: 40px;
+  color: #467f7b;
+}
+
+footer {
+  background-color: #5ab9b2;
+}
