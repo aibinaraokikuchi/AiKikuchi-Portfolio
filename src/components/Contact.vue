@@ -135,18 +135,18 @@
 				<iframe id="map" src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d6485.81124109379!2d139.77311627543259!3d35.63005313278422!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x60188a1deb0ac2d7%3A0x7dd3beb4c8363729!2sOdaiba%20Marine%20Park!5e0!3m2!1sen!2sjp!4v1756315648772!5m2!1sen!2sjp" width="600" height="450" style="border:0;" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
 			</div>
 			<div class="col">
-				<form class="p-3">
+				<form @submit.prevent="submitForm" class="p-3">
 					<div class="form-group">
 						<label class="mb-2" for="name">Name</label>
-						<input type="text" class="form-control" id="name" placeholder="First Name M.I. Last name">	
+						<input type="text" v-model="name" class="form-control" id="name" placeholder="First Name M.I. Last name">	
 					</div>
 					<div class="form-group">
 						<label class="mt-3 mb-2" for="email">Email Address</label>
-						<input type="email" class="form-control" id="email" placeholder="name@example.com">					
+						<input type="email" v-model="email" class="form-control" id="email" placeholder="name@example.com">					
 					</div>
 					<div class="form-group">
 						<label class="mt-3 mb-2" for="message">Message</label>
-						<textarea class="form-control" id="message" rows="7"></textarea>	
+						<textarea v-model="message" class="form-control" id="message" rows="7"></textarea>	
 					</div>
 
 					<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" class="bi bi-linkedin" viewBox="0 0 16 16">
@@ -162,7 +162,9 @@
 					</svg>
 
 					<div class="mt-4 d-grid gap-2 d-md-flex justify-content-md-end" id="base2">
-						<button type="button" class="btn btn-secondary" data-bs-toggle="modal" data-bs-target="#modalDiv">Submit</button>
+						<button type="button" class="btn btn-secondary" data-bs-toggle="modal" data-bs-target="#modalDiv":disabled="isLoading">
+							{{isLoading ? "Sending..." : "Submit"}}
+						</button>
 					</div>
 
 					<!-- Recaptcha checkbox -->
