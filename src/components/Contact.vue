@@ -1,3 +1,127 @@
+<script setup>
+    
+    import { ref, onMounted, onBeforeUnmount } from "vue";
+
+    import { Notyf } from "notyf";
+    import 'notyf/notyf.min.css';
+
+    const notyf = new Notyf();
+
+
+    const WEB3FORMS_ACCESS_KEY = "fa7abea9-70bb-4df8-a3d8-3357f3f42b80"
+
+    const subject = "New message from Portfolio Contact Form";
+
+    const name = ref("");
+    const email = ref("");
+    const message = ref("");
+
+    const isLoading = ref(false);
+
+
+    const submitForm = async () => {
+
+        if(!recaptchaToken.value) {
+            notyf.error('Please verify that you are not a robot.');
+            return;
+        }
+
+        isLoading.value = true;
+
+        try {
+
+            const response = await fetch("https://api.web3forms.com/submit", {
+
+                method: "POST",
+                headers: {
+                    "Content-Type": "application/json",
+                    Accept: "application/json"
+                },
+                body: JSON.stringify({
+                    access_key: WEB3FORMS_ACCESS_KEY,
+                    subject: subject,
+                    name: name.value,
+                    email: email.value,
+                    message: message.value
+                })
+            });
+
+            const result = await response.json();
+
+            if(result.success) {
+                console.log(result);
+
+                isLoading.value = false;
+                notyf.success("Message Sent!");
+            }
+
+        } catch (error) {
+
+            console.log(error)
+
+            isLoading.value = false;
+            notyf.error("Failed to send message");
+
+        } finally {
+
+            resetRecaptcha();
+
+        }
+    } 
+
+
+    const SITE_KEY = '6LdKxREsAAAAAN9kOL9rfeGVpTX2ojx7mnlHF5_5'
+
+    const recaptchaContainer = ref(null);
+    const recaptchaWidgetId = ref(null);
+    const recaptchaToken = ref('');
+
+
+    function onRecaptchaSuccess(token) {
+        recaptchaToken.value = token
+    }
+
+    function onRecaptchaExpired() {
+        recaptchaToken.value = '';
+    }
+
+    function renderRecaptcha() {
+        if(!window.grecaptcha) {
+            console.error('reCAPTCHA not loaded');
+            return;
+        }
+
+        recaptchaWidgetId.value = window.grecaptcha.render(recaptchaContainer.value, {
+            sitekey: SITE_KEY,
+            size: 'normal',
+            callback: onRecaptchaSuccess,
+            'expired-callback': onRecaptchaExpired,
+        })
+    }
+
+    function resetRecaptcha() {
+        if(recaptchaWidgetId.value !== null) {
+            window.grecaptcha.reset(recaptchaWidgetId.value);
+            recaptchaToken.value = ''
+        }
+    }
+
+
+    onMounted(() => {
+
+        const interval = setInterval(() => {
+            if(window.grecaptcha && window.grecaptcha.render) {
+                renderRecaptcha();
+                clearInterval(interval);
+            }
+        }, 100)
+
+        onBeforeUnmount(() => {
+            clearInterval(interval);
+        })
+    })
+</script>
+
 <template>
 	<div id="contact">
 	<div class="container-fluid p-5" >
@@ -14,7 +138,7 @@
 				<form class="p-3">
 					<div class="form-group">
 						<label class="mb-2" for="name">Name</label>
-						<input type="text" class="form-control" id="name" placeholder="FullName">	
+						<input type="text" class="form-control" id="name" placeholder="First Name M.I. Last name">	
 					</div>
 					<div class="form-group">
 						<label class="mt-3 mb-2" for="email">Email Address</label>
@@ -41,23 +165,10 @@
 						<button type="button" class="btn btn-secondary" data-bs-toggle="modal" data-bs-target="#modalDiv">Submit</button>
 					</div>
 
-					<div class="modal fade" id="modalDiv" tabindex="-1" aria-labelledby="exampleModalLabel" aria-hidden="true">
-						<div class="modal-dialog">
-							<div class="modal-content">
-								<div class="modal-header">
-									<h5 class="modal-title" id="exampleModalLabel">Final Answer?</h5>
-									<button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
-								</div>
-								<div class="modal-body">
-									Are you sure?
-								</div>
-								<div class="modal-footer">
-									<button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
-									<button type="button" class="btn btn-primary" data-bs-dismiss="modal">Save changes</button>
-								</div>
-							</div>
-						</div>
-					</div>
+					<!-- Recaptcha checkbox -->
+                    <div class="d-flex justify-content-end mt-2">
+                        <div ref="recaptchaContainer"></div>
+                    </div>
 				</form>
 			</div>  
 		</div>
